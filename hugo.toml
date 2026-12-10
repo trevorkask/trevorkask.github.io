@@ -39,7 +39,15 @@ weight = 5
 [params]
   description = """***Working on making 1000 computers agree on what just happened!***
 
-I am a distributed systems engineer at Apple, passionate about storage systems, networking, concurrency, and distributed computing.
+I am currently a distributed systems engineer at Apple and I specialize in making big systems fast, reliable, and correct.
 
-This site is a portfolio of my advanced coursework, projects built from scratch, and blogs explaining my understanding of the concepts I have learned with no jargon.
+I received my B.S. in computer science from Vanderbilt in 2024. There, I was lucky to work with [Yuankai Huo](https://hrlblab.github.io/), who let me tinker and build things that I was really really curious about.
+
+My topics of interest are distributed computing, data storage systems, and networking. Recently, I have been looking into memory and storage architectures. I believe rethinking memory architecture will reshape how we design distributed systems.
+
+I live in Austin and during my free time, I like to visit interesting towns, try new food, watch college football, and study a variety of non-CS topics that interest me.
+
+Reach out to me via [trevorpius0 [at] gmail [dot] com](mailto:trevorpius0&#64;gmail.com).
+
+For more xp info: [LinkedIn](https://www.linkedin.com/in/trevor-kasuku/).
 """
