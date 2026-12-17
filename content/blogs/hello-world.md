@@ -1,6 +1,6 @@
 ---
 title: "What are distributed systems and why do they exist?"
-date: 2026-08-04
+date: 2026-03-01
 blurb: "Distributed systems from first principles."
 ---
 

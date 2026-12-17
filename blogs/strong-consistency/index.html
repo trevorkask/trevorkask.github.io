@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Why Not Strong Consistency Everywhere? | Trevor Kasuku</title>
+    <meta name="description" content="The tradeoffs that make strong consistency expensive.">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../../">Trevor Kasuku</a>
+      <nav aria-label="Primary navigation">
+        <a href="../../projects/">Projects</a>
+        <a href="../../blogs/">Blogs</a>
+        <a href="../../bookshelf/">Bookshelf</a>
+        <a href="../../classes/">Classes</a>
+        <a href="https://github.com/trevorkask">GitHub</a>
+      </nav>
+    </header>
+    <main class="site-shell">
+      <section class="page-title">
+        <h1>Why Not Strong Consistency Everywhere?</h1>
+        <p>Jul 2026</p>
+      </section>
+      <article class="blog-post">
+        <p>In the <a href="https://trevorkask.github.io/blogs/distributed-systems/">previous post</a>, we left our bookstore with multiple copies of its inventory. Keeping them consistent sounds like the obvious next step. If someone buys the last copy of <em>Beach Read</em>, the next customer should see that it’s sold out, whichever computer handles their request. That’s the promise of strong consistency.</p>
+        <p>Now imagine we have one computer in Austin and another in Nairobi - both show one book remaining. The connection between them breaks, but customers can still reach each computer. Someone in Austin buys the book and receives a confirmation. A moment later, someone in Nairobi checks whether it’s available.</p>
+        <p>What should Nairobi say? Its inventory still shows one copy. It cannot reach Austin to check, and waiting a few seconds tells it nothing about whether the book was sold.</p>
+        <p>We could make Nairobi wait or return an error. That protects consistency, but some customers cannot complete their requests. We could let it answer using its local inventory, but then it might show a book we’ve already sold. Requiring both computers to agree before confirming the Austin purchase would simply make that purchase wait instead.</p>
+        <p>This is the tradeoff behind the <a href="https://dspace.mit.edu/entities/publication/dfcb6512-af44-4fc9-8e8b-1a8f28f1b53a">CAP theorem</a>: when communication breaks, we cannot guarantee both strong consistency and successful responses to every request. We can preserve consistency, but we must be willing to make some operations unavailable.</p>
+        <p>For the last book in stock, waiting might be worth it. For its review count, showing an older number is probably fine. The choice depends on what happens when we’re wrong.</p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>&copy; 2026 Trevor Kasuku.</p>
+    </footer>
+  </body>
+</html>
