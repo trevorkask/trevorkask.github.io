@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Week 7: Fault Tolerance (2)</title>
+</head>
+<body style="background: black; color: white;">
+<pre>WEEK 7: FAULT TOLERANCE (2)
+
+- Who can be the leader?
+  - Why not the longest log as the leader? S1 could be leader then crash then be leader again and thus have the longest log. It could have lo entry 7 but another server may have a shorter log entry 8.
+  - 5.4.1 election restriction: vote yes only if higher term in last entry, OR same last term, &gt;= log length.
+- Things that have to be persistent (not volatile):
+  - Log - used to recover the application state
+  - Current term - to preserve evidence of terms already used
+  - Voted for - to avoid voting for two servers in the same term - we’ll end up with two leaders
+- Persistent things are expensive and may be the performance bottleneck. Problems with synchronous disk updates.
+- If you call write(fd, _) system call, it is not the case that when the call returns, the data is certainly persisted in disk.
+- fsync(write(fd, _) is better because it doesn’t return until the data is safely persisted even during crashes.
+- Another trick is to wait for client requests to accumulate and then persist them as a batch to make it cheaper.
+- Log compaction and snapshot:
+  - Snapshot is saving a copy of its state as at a particular log entry
+  - We can throw away the preceding log since we have persisted the snapshot to disk
+  - If a server is starting up, it has to load the snapshot.
+  - We also have to watch out for when a leader cuts off its log but the follower is lagging way behind the cutoff point. We could limit the leader from chopping off logs that a follower is still at. Another option is to install the snapshot and follow up with the log entry from the leader.
+- Strong consistency = Linearizability
+  - Execution history is linearizable if there exists a total order of the operations and the history that matches the real time for non-concurrent requests, and each read sees the most recent write in the order.</pre>
+</body>
+</html>
